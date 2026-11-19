@@ -166,8 +166,11 @@ function renderFooter(): void {
 }
 
 // サイトの見出し (h1. どのページでも同じものを出す)
+// 文言は content/options.json の heading と headingSub (更新アプリから直せるように). なければ SITE_HEADING と SITE_HEADING_SUB
 function renderSiteHeading(): void {
+  $heading = (string)(siteOption('heading') ?? SITE_HEADING);
+  $headingSub = (string)(siteOption('headingSub') ?? SITE_HEADING_SUB);
 ?>
-      <h1 class="main__title"><?= e(SITE_HEADING) ?><?php if (SITE_HEADING_SUB) { ?> <span><?= e(SITE_HEADING_SUB) ?></span><?php } ?></h1>
+      <h1 class="main__title"><?= e($heading) ?><?php if ($headingSub) { ?> <span><?= e($headingSub) ?></span><?php } ?></h1>
 <?php
 }

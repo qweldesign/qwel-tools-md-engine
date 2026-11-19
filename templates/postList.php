@@ -21,15 +21,16 @@ function renderPostList(array $view): void {
 
 // 最新記事の aside (記事がなければ出さない)
 // $posts: SITE_LATEST_TYPE の全記事. 読み込み済みなら渡す (なければここで読む)
+// 見出しと件数は content/options.json の latestLabel と latestCount (更新アプリから直せるように). なければ「最新記事」と SITE_LATEST_COUNT
 function renderLatestAside(?array $posts = null): void {
   $type = SITE_LATEST_TYPE;
   $config = postType($type);
   $posts ??= (new ContentLoader())->load(siteFile($config['dir']), null, $config['sort']);
-  $latest = ContentNavigation::latest($posts, SITE_LATEST_COUNT);
+  $latest = ContentNavigation::latest($posts, (int)(siteOption('latestCount') ?? SITE_LATEST_COUNT));
   if (!$latest) return;
 ?>
         <aside class="main__aside">
-          <h2>最新記事</h2>
+          <h2><?= e((string)(siteOption('latestLabel') ?? '最新記事')) ?></h2>
           <ul class="postIndex">
 <?php foreach ($latest as $post) { ?>
             <li class="postIndex__item">

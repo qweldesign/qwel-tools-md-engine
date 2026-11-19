@@ -12,6 +12,7 @@ const SITE_NAME = 'SIMPLE CMS | QWEL in Action';
 // トップページの title (空なら SITE_NAME)
 const SITE_TITLE = '';
 // サイトの見出し (トップページと個別記事の h1. SITE_HEADING_SUB は改行して小さく出す副題)
+// content/options.json の heading と headingSub があれば, そちらを使う (ここの値は options.json がないときの既定)
 const SITE_HEADING = '鋤と鉋とプログラミング';
 const SITE_HEADING_SUB = '―子ども向けプログラミング教室講師ブログ';
 // サイトの URL (末尾のスラッシュなし. canonical, OGP の絶対 URL と, お問い合わせフォームの送信元の確認に使う)
@@ -77,6 +78,7 @@ const SITE_ROBOTS_DISALLOW = [];
 // 記事の著者 (構造化データの author. 不要なら空の配列. 例: ['@type' => 'Organization', 'name' => 'QWEL.DESIGN'])
 const SITE_AUTHOR = [];
 // トップページと個別記事の aside に並べる記事 (このサイトは一覧ページを持たないので, 一覧の代わりになる)
+// 件数は content/options.json の latestCount があれば, そちらを使う (見出しは latestLabel. 既定は「最新記事」)
 const SITE_LATEST_TYPE = 'blog';
 const SITE_LATEST_COUNT = 10;
 // 著作権表示 (開始年 - 今年 運営者)
